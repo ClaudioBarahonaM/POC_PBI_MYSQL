@@ -1,0 +1,60 @@
+table Medidas
+	lineageTag: 0048d9ee-8858-4148-970d-a3648a698456
+
+	measure 'Total Ventas' = SUM(ventas[monto])
+		formatString: \$#,0;(\$#,0);\$#,0
+		lineageTag: 530ad1fc-a8dd-43d1-922a-9022d2473049
+
+	measure 'Cantidad Ventas' = COUNT(ventas[id_venta])
+		formatString: 0
+		lineageTag: aa9fb047-1e54-4951-b503-4a13be7f78f7
+
+	measure 'Ventas Año Actual' = ```
+			
+			CALCULATE(
+			    [Total Ventas],
+			    YEAR(Calendario[Date]) = YEAR(TODAY())
+			)
+			
+			```
+		lineageTag: c8ea7e1c-4fc6-45d3-814e-ee41201be6b6
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ventas Mes Actual' = ```
+			
+			CALCULATE(
+			    [Total Ventas],
+			    MONTH(Calendario[Date]) = MONTH(TODAY()),
+			    YEAR(Calendario[Date]) = YEAR(TODAY())
+			)
+			
+			```
+		lineageTag: 6417e0f1-0626-44b9-88e3-f1993f04e623
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Ventas Año Anterior' = ```
+			
+			CALCULATE(
+			    [Total Ventas],
+			    SAMEPERIODLASTYEAR(Calendario[Date])
+			)
+			
+			```
+		lineageTag: c5e96863-9f8a-474a-9c98-092ccee423b5
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition Medidas = m
+		mode: import
+		source =
+				let
+				    Origen = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [Columna1 = _t]),
+				    #"Tipo cambiado" = Table.TransformColumnTypes(Origen,{{"Columna1", type text}}),
+				    #"Columnas quitadas" = Table.RemoveColumns(#"Tipo cambiado",{"Columna1"})
+				in
+				    #"Columnas quitadas"
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,40 @@
+table clientes
+	lineageTag: d162eba8-6350-4e2f-b2c3-298b338135d8
+
+	column id_cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: a954ccdb-c454-44d6-a3d5-0053d1c0f76e
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column nombre
+		dataType: string
+		lineageTag: c10cd8b2-4fc3-41d2-a47b-fdd7ba70a17d
+		summarizeBy: none
+		sourceColumn: nombre
+
+		annotation SummarizationSetBy = Automatic
+
+	column ciudad
+		dataType: string
+		lineageTag: 00fdf590-77e2-4582-99b2-c3a8c277f6fe
+		summarizeBy: none
+		sourceColumn: ciudad
+
+		annotation SummarizationSetBy = Automatic
+
+	partition clientes = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("dsn=MYSQL_PBI", [HierarchicalNavigation=true]),
+				    demo_powerbi_Database = Origen{[Name="demo_powerbi",Kind="Database"]}[Data],
+				    clientes_Table = demo_powerbi_Database{[Name="clientes",Kind="Table"]}[Data]
+				in
+				    clientes_Table
+
+	annotation PBI_ResultType = Table
+

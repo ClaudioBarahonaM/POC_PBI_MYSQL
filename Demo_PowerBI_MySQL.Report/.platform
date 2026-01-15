@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Demo_PowerBI_MySQL"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "93ac98b9-0f26-4f60-86f9-98a36f162669"
+  }
+}

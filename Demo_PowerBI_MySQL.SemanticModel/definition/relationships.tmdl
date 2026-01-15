@@ -1,0 +1,11 @@
+relationship 7175b37d-f95a-46b5-aee8-20251b95825a
+	fromColumn: ventas.id_cliente
+	toColumn: clientes.id_cliente
+
+	annotation PBI_IsFromSource = FS
+
+relationship fdf67e10-cf41-6b92-ff60-94cf759a27a7
+	crossFilteringBehavior: bothDirections
+	fromColumn: ventas.fecha
+	toColumn: Calendario.Date
+

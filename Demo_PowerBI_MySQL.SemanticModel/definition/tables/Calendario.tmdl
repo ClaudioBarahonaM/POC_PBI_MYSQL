@@ -1,0 +1,106 @@
+table Calendario
+	lineageTag: 38c62da4-4b8c-41e4-9d7e-51bd76d84800
+	dataCategory: Time
+
+	column Date
+		isKey
+		formatString: General Date
+		lineageTag: 84e82b91-178d-4a43-af8b-440abf629422
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Date]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Año
+		formatString: 0
+		lineageTag: 1fecc362-073d-4d1c-872a-3c8889ad702a
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Año]
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesNumero
+		formatString: 0
+		lineageTag: bbf096cd-2cb1-4b7c-9dd8-8707b8454474
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesNumero]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Mes
+		lineageTag: 49f27df4-afd0-4866-96be-aa283cfef872
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Mes]
+		sortByColumn: MesNumero
+
+		annotation SummarizationSetBy = Automatic
+
+	column MesAño
+		lineageTag: 68aec683-0431-49a3-90d1-576b767c9443
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [MesAño]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Trimestre
+		lineageTag: 31160959-4eb9-4db6-9a22-0e41b34288c4
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Trimestre]
+
+		annotation SummarizationSetBy = Automatic
+
+	column Dia
+		formatString: 0
+		lineageTag: 2134e60d-ffa8-40f5-9420-f59067754d94
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [Dia]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemanaNum
+		formatString: 0
+		lineageTag: a169dea6-4db6-4a19-a278-328bfc46b7b5
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaSemanaNum]
+
+		annotation SummarizationSetBy = Automatic
+
+	column DiaSemana
+		lineageTag: afb52aa3-25f7-4f74-8d6d-62a482e3ca4e
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [DiaSemana]
+
+		annotation SummarizationSetBy = Automatic
+
+	partition Calendario = calculated
+		mode: import
+		source = ```
+				
+				VAR FechaMin = MIN(ventas[fecha])
+				VAR FechaMax = MAX(ventas[fecha])
+				RETURN
+				ADDCOLUMNS(
+				    CALENDAR (FechaMin, FechaMax),
+				    "Año", YEAR([Date]),
+				    "MesNumero", MONTH([Date]),
+				    "Mes", FORMAT([Date], "MMMM"),
+				    "MesAño", FORMAT([Date], "MMM yyyy"),
+				    "Trimestre", "T" & FORMAT([Date], "Q"),
+				    "Dia", DAY([Date]),
+				    "DiaSemanaNum", WEEKDAY([Date], 2),
+				    "DiaSemana", FORMAT([Date], "dddd")
+				)
+				
+				```
+
+	annotation PBI_Id = 9fe7da60b2e64138967751eb66be3ba0
+

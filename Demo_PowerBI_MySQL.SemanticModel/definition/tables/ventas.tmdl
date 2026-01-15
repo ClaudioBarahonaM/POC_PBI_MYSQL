@@ -1,0 +1,53 @@
+table ventas
+	lineageTag: 81e51a0d-c9c3-4e27-9725-5c12fc957427
+
+	column id_venta
+		dataType: int64
+		formatString: 0
+		lineageTag: 0a28d7fa-09f3-45d7-8d1c-7c3b839ba380
+		summarizeBy: sum
+		sourceColumn: id_venta
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_cliente
+		dataType: int64
+		formatString: 0
+		lineageTag: f44d7f92-c4a2-47c1-80d0-d93c0141ff05
+		summarizeBy: none
+		sourceColumn: id_cliente
+
+		annotation SummarizationSetBy = Automatic
+
+	column fecha
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d252a541-8f23-4fdc-8b3a-6885e91d2b20
+		summarizeBy: none
+		sourceColumn: fecha
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column monto
+		dataType: double
+		formatString: \$#,0.###############;(\$#,0.###############);\$#,0.###############
+		lineageTag: d103e3bb-53ce-4f12-906f-071db7bd74b1
+		summarizeBy: sum
+		sourceColumn: monto
+
+		annotation SummarizationSetBy = Automatic
+
+	partition ventas = m
+		mode: import
+		source =
+				let
+				    Origen = Odbc.DataSource("dsn=MYSQL_PBI", [HierarchicalNavigation=true]),
+				    demo_powerbi_Database = Origen{[Name="demo_powerbi",Kind="Database"]}[Data],
+				    ventas_Table = demo_powerbi_Database{[Name="ventas",Kind="Table"]}[Data]
+				in
+				    ventas_Table
+
+	annotation PBI_ResultType = Table
+
