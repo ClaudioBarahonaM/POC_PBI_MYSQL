@@ -1,13 +1,13 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "2b0d344b9613c2a7a344",
+  "name": "2131d0e4e5cdd33d26c1",
   "position": {
-    "x": 675.0248756218906,
-    "y": 289.75124378109456,
-    "z": 4000,
-    "height": 194.22885572139305,
-    "width": 539.17081260364841,
-    "tabOrder": 4000
+    "x": 689.60486322188456,
+    "y": 512.58358662613989,
+    "z": 1,
+    "height": 197.44680851063831,
+    "width": 560.243161094225,
+    "tabOrder": 1
   },
   "visual": {
     "visualType": "clusteredColumnChart",
@@ -20,14 +20,14 @@
                 "Column": {
                   "Expression": {
                     "SourceRef": {
-                      "Entity": "Calendario"
+                      "Entity": "clientes"
                     }
                   },
-                  "Property": "MesAño"
+                  "Property": "nombre"
                 }
               },
-              "queryRef": "Calendario.MesAño",
-              "nativeQueryRef": "MesAño",
+              "queryRef": "clientes.nombre",
+              "nativeQueryRef": "nombre",
               "active": true
             }
           ]

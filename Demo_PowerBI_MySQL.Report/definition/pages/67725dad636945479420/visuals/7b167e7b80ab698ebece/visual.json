@@ -1,20 +1,48 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "8409014ad89d9bda04ee",
+  "name": "7b167e7b80ab698ebece",
   "position": {
-    "x": 954.162520729685,
-    "y": 10.613598673300165,
-    "z": 0,
-    "height": 118.87230514096186,
-    "width": 321.59203980099505,
-    "tabOrder": 0
+    "x": 9.72644376899696,
+    "y": 569.96960486322189,
+    "z": 6,
+    "height": 133.25227963525836,
+    "width": 630.27355623100311,
+    "tabOrder": 6
   },
   "visual": {
-    "visualType": "card",
+    "visualType": "tableEx",
     "query": {
       "queryState": {
         "Values": {
           "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Año"
+                }
+              },
+              "queryRef": "Sum(Calendario.Año)",
+              "nativeQueryRef": "Año"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "Calendario"
+                    }
+                  },
+                  "Property": "Mes"
+                }
+              },
+              "queryRef": "Calendario.Mes",
+              "nativeQueryRef": "Mes"
+            },
             {
               "field": {
                 "Measure": {
@@ -47,24 +75,8 @@
             },
             "direction": "Descending"
           }
-        ],
-        "isDefaultSort": true
+        ]
       }
-    },
-    "objects": {
-      "labels": [
-        {
-          "properties": {
-            "labelDisplayUnits": {
-              "expr": {
-                "Literal": {
-                  "Value": "1D"
-                }
-              }
-            }
-          }
-        }
-      ]
     },
     "drillFilterOtherVisuals": true
   }

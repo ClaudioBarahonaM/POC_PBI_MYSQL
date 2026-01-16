@@ -2,11 +2,11 @@
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "70bb9727e4346c5ca6bd",
   "position": {
-    "x": 954.162520729685,
-    "y": 10.613598673300165,
+    "x": 972.64437689969611,
+    "y": 41.823708206686931,
     "z": 0,
-    "height": 118.87230514096186,
-    "width": 321.59203980099505,
+    "height": 87.537993920972653,
+    "width": 303.46504559270517,
     "tabOrder": 0
   },
   "visual": {
@@ -117,5 +117,23 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "0d83334a3a65039e3d98",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "Medidas"
+              }
+            },
+            "Property": "Total Ventas"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
   }
 }

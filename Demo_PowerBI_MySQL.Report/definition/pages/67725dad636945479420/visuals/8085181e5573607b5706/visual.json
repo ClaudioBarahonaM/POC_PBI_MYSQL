@@ -1,19 +1,19 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "efa0f0635c1374bda406",
+  "name": "8085181e5573607b5706",
   "position": {
-    "x": 9.55223880597015,
-    "y": 569.95024875621891,
-    "z": 6000,
-    "height": 149.65174129353235,
-    "width": 630.44776119402991,
-    "tabOrder": 6000
+    "x": 25.288753799392097,
+    "y": 426.99088145896661,
+    "z": 5,
+    "height": 132.27963525835867,
+    "width": 614.71124620060789,
+    "tabOrder": 5
   },
   "visual": {
-    "visualType": "tableEx",
+    "visualType": "lineChart",
     "query": {
       "queryState": {
-        "Values": {
+        "Category": {
           "projections": [
             {
               "field": {
@@ -23,26 +23,17 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Año"
+                  "Property": "Date"
                 }
               },
-              "queryRef": "Sum(Calendario.Año)",
-              "nativeQueryRef": "Año"
-            },
-            {
-              "field": {
-                "Column": {
-                  "Expression": {
-                    "SourceRef": {
-                      "Entity": "Calendario"
-                    }
-                  },
-                  "Property": "Mes"
-                }
-              },
-              "queryRef": "Calendario.Mes",
-              "nativeQueryRef": "Mes"
-            },
+              "queryRef": "Calendario.Date",
+              "nativeQueryRef": "Date",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
             {
               "field": {
                 "Measure": {
@@ -64,18 +55,19 @@
         "sort": [
           {
             "field": {
-              "Measure": {
+              "Column": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Medidas"
+                    "Entity": "Calendario"
                   }
                 },
-                "Property": "Total Ventas"
+                "Property": "Date"
               }
             },
-            "direction": "Descending"
+            "direction": "Ascending"
           }
-        ]
+        ],
+        "isDefaultSort": true
       }
     },
     "drillFilterOtherVisuals": true

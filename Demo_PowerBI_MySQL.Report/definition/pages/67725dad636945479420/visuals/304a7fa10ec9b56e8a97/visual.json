@@ -1,16 +1,16 @@
 {
   "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
-  "name": "7ff82e6860531e713bcb",
+  "name": "304a7fa10ec9b56e8a97",
   "position": {
-    "x": 25.4726368159204,
-    "y": 426.66666666666669,
-    "z": 5000,
-    "height": 132.66998341625208,
-    "width": 508.391376451078,
-    "tabOrder": 5000
+    "x": 701.27659574468089,
+    "y": 289.84802431610944,
+    "z": 4,
+    "height": 194.52887537993922,
+    "width": 512.58358662613989,
+    "tabOrder": 4
   },
   "visual": {
-    "visualType": "lineChart",
+    "visualType": "clusteredColumnChart",
     "query": {
       "queryState": {
         "Category": {
@@ -23,11 +23,11 @@
                       "Entity": "Calendario"
                     }
                   },
-                  "Property": "Date"
+                  "Property": "MesAño"
                 }
               },
-              "queryRef": "Calendario.Date",
-              "nativeQueryRef": "Date",
+              "queryRef": "Calendario.MesAño",
+              "nativeQueryRef": "MesAño",
               "active": true
             }
           ]
@@ -55,16 +55,16 @@
         "sort": [
           {
             "field": {
-              "Column": {
+              "Measure": {
                 "Expression": {
                   "SourceRef": {
-                    "Entity": "Calendario"
+                    "Entity": "Medidas"
                   }
                 },
-                "Property": "Date"
+                "Property": "Total Ventas"
               }
             },
-            "direction": "Ascending"
+            "direction": "Descending"
           }
         ],
         "isDefaultSort": true
